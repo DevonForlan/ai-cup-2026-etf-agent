@@ -1,23 +1,9 @@
 {
  "task": "dryrun_1930",
- "event": "END",
- "recorded_at": "2026-12-02T11:37:33+08:00",
+ "event": "START",
+ "recorded_at": "2026-12-03T09:44:37+08:00",
  "scheduled_local": "19:30",
- "status": "SKIPPED",
- "blocked_reason": "SUBMISSION_WINDOW_CLOSED",
- "error_message": null,
- "scheduled_time": "2026-12-01T19:30:00+08:00",
- "actual_start_time": "2026-12-02T11:37:30+08:00",
- "finished_at": "2026-12-02T11:37:31+08:00",
- "run_delay_minutes": 967,
- "trade_date": "2026-12-02",
- "network": null,
- "data_refresh": null,
- "etf_freshness": null,
- "quant": null,
- "active_share": null,
- "dplan_validation": null,
- "grounding": null,
- "final_candidate": null,
- "trade_date_key": "2026-12-02"
+ "actual_start_time": "2026-12-03T09:44:37+08:00",
+ "run_delay_minutes": 0,
+ "status": "RUNNING"
 }
