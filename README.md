@@ -1,4 +1,4 @@
-# AI CUP 2026 玉山人工智慧公開挑戰賽 — Agent 基金經理人
+# AI CUP 2026 E.SUN AI Challenge — Fund Manager Agent
 
 Daily D-Plan (v4.3) agent for the 2026 E.SUN AI Challenge: a **frozen quantitative core (Quant v1)** selects a
 25-name portfolio from the official 150-stock universe; an LLM only writes grounded narrative (template fallback).
