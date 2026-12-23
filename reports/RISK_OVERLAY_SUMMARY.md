@@ -1,89 +1,89 @@
 # Risk Overlay Research — Summary
 
-> AI 產生內容，需人工審閱。研究用，不是正式文件或投資建議。`config/strategy_quant_v1.yaml`、production scheduler、competition_day、DataPack integration、正式 prediction logic、competition mode 均未修改；未 commit / upload / submit。
+> AI-generated content; human review required. For research only, not an official document or investment advice.`config/strategy_quant_v1.yaml`, production scheduler, competition_day, DataPack integration, production prediction logic, competition mode were not modified; no commit, upload, or submission was made at the time of the research.
 
-## 結論
+## Conclusion
 
-**RISK_OVERLAY_STATUS = KEEP_BASELINE**。不建立 `config/strategy_risk_overlay_candidate.yaml`。
+**RISK_OVERLAY_STATUS = KEEP_BASELINE**.Do not create `config/strategy_risk_overlay_candidate.yaml`.
 
-- 8 個事前固定的 rule-based overlay 全部未通過預先登錄的 gate（`research/risk_overlay/ACCEPTANCE_GATE.md`）。
-- OOS（12 窗）平均報酬**全部低於** Quant v1：−0.06～−0.47 pp / 窗。
-- 平均 MDD 只降 0.2～0.5 pp，未達「≥ 0.5 pp 且 CI 上界 < 0」。
-- 同結構 placebo（同樣的去槓桿，但時點隨機平移）本身就讓 MDD 降約 0.33 pp。真實訊號只多降約 0.12 pp。
-- 07:00 可見的隔夜急跌訊號，在 VWAP 成交前已大多反映在開盤跳空；之後 5 日平均反而反彈。
+- All eight predefined rule-based overlays failed the preregistered gates (`research/risk_overlay/ACCEPTANCE_GATE.md`).
+- OOS (12 windows) average returns were **all below** Quant v1: −0.06 to −0.47 pp per window.
+- Mean MDD declined by only 0.2–0.5 pp, failing the criterion of ≥ 0.5 pp reduction with CI upper bound < 0.
+- A structurally identical placebo (same deleveraging, randomly shifted timing) reduced MDD by about 0.33 pp on its own. Actual signals reduced it by only about another 0.12 pp.
+- Overnight crash signals visible at 07:00 were mostly priced into the opening gap before VWAP execution; the next five days showed an average rebound instead.
 
-## 設計
+## Design
 
-- Baseline：Quant Core v1（Revenue YoY 0.70 / MoM 0.30），選股不變。
-- Overlay 只改變現金 / 曝險：在研究 worker 中把交易集中於最大持股，再交給凍結的 `_finalize` 做官方檢查。不換股、不使用 LLM。
-- 10 個 PIT 訊號票：breadth、EW trend 20D、EW drawdown 60D、EW vol 20D、SOX、NDX、S&P 500、TSM ADR、台指夜盤、USD/TWD 5D。
-- 5 種觸發：SLOW / FAST / VOL / VOTE / GRADED。
-- 4 種動作：A 提高現金 12–16%；B 暫停新增；C 降曝險 15–19% + 高波動上限；D 分級。
-- 共 8 個候選；23 窗（DISCOVERY 11 / VALIDATION 6 / HOLDOUT 6）。
+- Baseline: Quant Core v1 (Revenue YoY 0.70 / MoM 0.30), stock selection remains unchanged.
+- The overlay changes cash/exposure only: the research worker concentrates trades in the largest holdings, then passes them to the frozen `_finalize` for official checks. No stock substitutions or LLM use.
+- 10 PIT signal votes: breadth, EW trend 20D, EW drawdown 60D, EW vol 20D, SOX, NDX, S&P 500, TSM ADR, Taiwan index futures night session, USD/TWD 5D.
+- 5 triggers: SLOW / FAST / VOL / VOTE / GRADED.
+- 4 actions: A increase cash to 12–16%; B suspend new additions; C reduce exposure by 15–19% + high-volatility cap; D graded actions.
+- 8 candidates; 23 windows (DISCOVERY 11 / VALIDATION 6 / HOLDOUT 6).
 
-## 主要數字（OOS 12 窗，官方成本）
+## Key figures (12 OOS windows, official costs)
 
-| 策略 | 平均報酬 | 平均 MDD | 最差 1D | 最差 5D | CVaR95 | 週轉（day1 後） | 費稅/窗 | Gate |
+| Strategy | Mean return | Mean MDD | Worst 1D | Worst 5D | CVaR95 | Turnover (after day 1) | Fees and taxes/window | Gate |
 |---|---|---|---|---|---|---|---|---|
 | Quant v1 | 9.04% | 7.90% | −6.91% | −12.47% | −3.64% | 0.054 | 1.50M | baseline |
-| A_SLOW | 8.90% | 7.64% | −6.35% | −11.48% | −3.52% | 0.114 | 1.68M | FAIL（R1 R4） |
-| A_FAST | 8.76% | 7.61% | −6.88% | −12.24% | −3.48% | 0.196 | 1.93M | FAIL（R1 R3） |
-| A_VOL | 8.81% | 7.59% | −6.38% | −11.50% | −3.53% | 0.091 | 1.60M | FAIL（R1 R4） |
-| A_VOTE | 8.65% | 7.67% | −6.37% | −11.47% | −3.50% | 0.177 | 1.85M | FAIL（R1 R3 R4 R5 R6） |
-| B_VOTE | 8.98% | 7.92% | −6.91% | −12.47% | −3.65% | 0.059 | 1.52M | FAIL（R1 R2 R3） |
-| C_FAST（primary） | 8.66% | 7.43% | −6.82% | −11.94% | −3.41% | 0.253 | 2.08M | FAIL（R1 R3 R4 R5 R6 R7） |
-| C_VOTE | 8.57% | 7.56% | −6.32% | −11.36% | −3.45% | 0.234 | 2.01M | FAIL（R1 R3 R4 R5 R6 R7） |
-| D_GRADED | 8.75% | 7.42% | −6.34% | −11.41% | −3.42% | 0.152 | 1.78M | FAIL（R1 R3 R4 R6） |
+| A_SLOW | 8.90% | 7.64% | −6.35% | −11.48% | −3.52% | 0.114 | 1.68M | FAIL (R1 R4) |
+| A_FAST | 8.76% | 7.61% | −6.88% | −12.24% | −3.48% | 0.196 | 1.93M | FAIL (R1 R3) |
+| A_VOL | 8.81% | 7.59% | −6.38% | −11.50% | −3.53% | 0.091 | 1.60M | FAIL (R1 R4) |
+| A_VOTE | 8.65% | 7.67% | −6.37% | −11.47% | −3.50% | 0.177 | 1.85M | FAIL (R1 R3 R4 R5 R6) |
+| B_VOTE | 8.98% | 7.92% | −6.91% | −12.47% | −3.65% | 0.059 | 1.52M | FAIL (R1 R2 R3) |
+| C_FAST (primary) | 8.66% | 7.43% | −6.82% | −11.94% | −3.41% | 0.253 | 2.08M | FAIL (R1 R3 R4 R5 R6 R7) |
+| C_VOTE | 8.57% | 7.56% | −6.32% | −11.36% | −3.45% | 0.234 | 2.01M | FAIL (R1 R3 R4 R5 R6 R7) |
+| D_GRADED | 8.75% | 7.42% | −6.34% | −11.41% | −3.42% | 0.152 | 1.78M | FAIL (R1 R3 R4 R6) |
 
-- 合規：違規 0、驗證失敗 0、fallback 0。C 動作在急跌中被動漂移到 22.2% 現金，越過研究緩衝 22%；官方上限 25% 未違規。
-- Active Share：最低 0.29（≥ 0.20）。
-- 成本壓力：cost ×1.5 與 +20 bp 下，Δ 報酬幾乎不變。
+- Compliance: 0 violations, 0 validation failures, 0 fallbacks. Action C passively drifted to 22.2% cash during the crash, exceeding the 22% research buffer but not the official 25% cap.
+- Active Share: minimum 0.29 (≥ 0.20).
+- Cost stress: return delta remained nearly unchanged under cost ×1.5 and +20 bp.
 
-完整數字見 `research/risk_overlay/RISK_OVERLAY_OOS_REPORT.md`。
+For complete figures, see `research/risk_overlay/RISK_OVERLAY_OOS_REPORT.md`.
 
-## 10/15 案例
+## October 15 case study
 
-- 10/14 07:00 與紙上流程實際產生時間（10/14 21:26）都**沒有**任何 risk-off 訊號。
-- 只有在 10/15 07:00 才可見 SOX −4.3%、TSM −3.4%、夜盤 −1.75%。
-- 即使當天早上依 overlay 賣出 7–10% NAV，也只少虧約 0.04–0.06% NAV（−5.65% → −5.59%）。
-- 原因：當日 −5.65% 中有 −4.76% 是開盤跳空。
+- Neither 10/14 07:00 nor the actual paper workflow generation time (10/14 21:26) had any risk-off signal.
+- SOX −4.3%, TSM −3.4%, and night session −1.75% became visible only at 10/15 07:00.
+- Even an overlay sale of 7–10% of NAV that morning would have reduced losses by only about 0.04–0.06% of NAV (−5.65% → −5.59%).
+- Reason: −4.76% of the day's −5.65% was attributable to the opening gap.
 
-詳見 `research/risk_overlay/CASE_STUDY_2026-10-15.md`。
+See `research/risk_overlay/CASE_STUDY_2026-10-15.md`.
 
 ## Shadow metrics
 
-`research/risk_overlay/shadow_metrics.py` 記錄 foreign_5 / rev_3m_yoy 的排名差、top-25 變動、次日 / 5 日報酬差。
+`research/risk_overlay/shadow_metrics.py` records foreign_5 / rev_3m_yoy rank differences, top-25 changes, and next-day/five-day return differences.
 
-- 已回填 2026-09-01～10-15，共 30 日。
-- 純研究，不影響 D-Plan、BUY / SELL、Quant v1。
-- 未排入任何 scheduler。
+- Backfilled 30 days, 2026-09-01 to 10-15.
+- Research only; no effect on D-Plan, BUY/SELL, or Quant v1.
+- Not scheduled.
 
 ## Multiple testing
 
-| 項目 | 數量 |
+| Item | Count |
 |---|---|
-| 訊號票 | 10 |
-| 觸發規則 | 5 |
-| 動作 | 4 |
-| 候選 | 8 |
-| placebo | 2 組 × 20 次位移 |
-| 主回測 | 207 筆（169 筆實際模擬；38 筆 overlay 未啟動，與 v1 逐位相同） |
-| 成本壓力 | 216 筆 |
-| placebo 回測 | 480 筆 |
-| 機制測試 | 3 筆（R08，Discovery） |
+| Signal votes | 10 |
+| Trigger rules | 5 |
+| Actions | 4 |
+| Candidates | 8 |
+| placebo | 2 groups × 20 shifts |
+| Main backtests | 207 (169 actual simulations; 38 with inactive overlay, bitwise identical to v1) |
+| Cost stress | 216 |
+| Placebo backtests | 480 |
+| Mechanism tests | 3 (R08, Discovery) |
 
-- OOS 只有 12 窗、4 個 crash 窗，統計檢定力不足。
-- 即使如此，方向一致：所有 overlay 都降低報酬。
+- Only 12 OOS windows and four crash windows: statistical power is insufficient.
+- Even so, the direction is consistent: all overlays reduced returns.
 
-## 建議
+## Recommendations
 
-1. 正式比賽維持 Quant v1 原本曝險（含其既有 breadth regime 現金政策），不加 overlay。
-2. 不再為 risk overlay 調參。可交易的訊號必須在前一晚 19:30 之前可見；07:00 之後才可見的訊號大多已反映在開盤價。
-3. 若要繼續研究風險，方向應改為**事前**曝險：例如前一晚已知的高波動 / 事件日。這需要新的 gate 與核准。
+1. For the competition, retain Quant v1's original exposure (including its existing breadth-regime cash policy), without an overlay.
+2. Stop tuning risk overlays. Tradable signals must be visible before 19:30 the previous evening; signals first visible after 07:00 are mostly reflected in the opening price.
+3. Further risk research should focus on **ex ante** exposure, such as high volatility or event days known the previous evening. This requires new gates and approval.
 
-## 報告
+## Reports
 
-`research/risk_overlay/`：
+`research/risk_overlay/`: 
 
 - ACCEPTANCE_GATE.md
 - RISK_OVERLAY_DATA_AUDIT.md
