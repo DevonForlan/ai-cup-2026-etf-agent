@@ -1,5 +1,5 @@
-# Official test period（封測）reports
+# Official test-period reports (closed testing)
 
-- `<YYYYMMDD>/TEST_SUBMISSION_PACKAGE.md|json`：每次測試上傳前的 package。內容：FINAL、sha256、validation、Team ID 狀態、Quant fingerprint、checklist。
-- 流程：`reports/OFFICIAL_TEST_E2E_RUNBOOK.md`。
-- 確認清單：`reports/PORTAL_VALIDATION_CHECKLIST.md`。
+- `<YYYYMMDD>/TEST_SUBMISSION_PACKAGE.md|json`: package before each test upload, containing FINAL, sha256, validation, Team ID status, Quant fingerprint, and checklist.
+- Workflow: `reports/OFFICIAL_TEST_E2E_RUNBOOK.md`.
+- Checklist: `reports/PORTAL_VALIDATION_CHECKLIST.md`.
