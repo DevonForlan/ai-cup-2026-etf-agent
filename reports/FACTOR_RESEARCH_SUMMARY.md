@@ -1,23 +1,23 @@
 # Factor Research / Quant Candidate v2 — Summary
 
-> AI 產生內容，需人工審閱。研究用，不是正式文件或投資建議。`config/strategy_quant_v1.yaml`、production scheduler、DataPack integration、competition mode 均未修改；未 commit / upload / submit。
+> AI-generated content; human review required. For research only, not an official document or investment advice.`config/strategy_quant_v1.yaml`, production scheduler, DataPack integration, competition mode were not modified; no commit, upload, or submission was made at the time of the research.
 
-## 結論
+## Conclusion
 
-**FACTOR_RESEARCH_STATUS = INSUFFICIENT_EVIDENCE → 建議維持 Quant v1（凍結）。不建立 `config/strategy_quant_candidate_v2.yaml`。**
+**FACTOR_RESEARCH_STATUS = INSUFFICIENT_EVIDENCE → Recommendation: retain frozen Quant v1. Do not create `config/strategy_quant_candidate_v2.yaml`.**
 
-- 預先定義的 13 項 gate（`research/factor_research/ACCEPTANCE_GATE.md`，結果前寫定、未修改）字面上有 3 個通過：`foreign_5`、`rev_3m_yoy`、`rev_3m_yoy+foreign_5`。
-- 但純雜訊 placebo 因子（權重 0.2）在相同 OOS 窗平均也「改善」+0.70 pp（p95 +1.24 pp）；三者皆未超過 placebo p95，扣除 placebo 後的超額 +0.17～+0.39 pp，permutation p 0.50–0.69。
-- 改善集中在 VALIDATION（2025-07～2026-01 多頭），DISCOVERY 幾乎為 0（組合為負）。OOS 只有 12 個 24 日窗 → INSUFFICIENT_STATISTICAL_POWER。
-- 依使用者指示「沒有明確通過 gate 不要強迫產生 Candidate v2」：通過字面 gate 但無法與雜訊區分，不算明確通過。
+- Three candidates passed the literal criteria of the 13 predefined gates (`research/factor_research/ACCEPTANCE_GATE.md`, established before results and unchanged):`foreign_5`, `rev_3m_yoy`, `rev_3m_yoy+foreign_5`.
+- However, pure-noise placebo factors (weight 0.2) also showed an average apparent improvement of +0.70 pp in the same OOS windows (p95 +1.24 pp). None of the three exceeded placebo p95; excess after subtracting placebo was +0.17 to +0.39 pp, permutation p 0.50–0.69.
+- Improvements were concentrated in VALIDATION (bull market, 2025-07 to 2026-01); DISCOVERY was near zero (negative for the combination). OOS comprised only 12 windows of 24 days → INSUFFICIENT_STATISTICAL_POWER.
+- Under the user's instruction not to force a Candidate v2 without a clear gate pass, literal gate passage that cannot be distinguished from noise is not a clear pass.
 
-## Quant v1 基準
+## Quant v1 baseline
 
-IC5 +0.048（t 2.63；DISC +0.025 / VAL +0.097 / HOLD +0.037）。W1–W5 重現：+5.38% / −10.58% / +31.53% / −4.76% / +1.71%。OOS 12 窗隨機基準百分位中位 66.7。
+IC5 +0.048（t 2.63; DISC +0.025 / VAL +0.097 / HOLD +0.037）.W1–W5 reproduced: +5.38% / −10.58% / +31.53% / −4.76% / +1.71%.Median random-baseline percentile across 12 OOS windows: 66.7.
 
-## 全部因子
+## All factors
 
-| 因子 | 家族 | PIT | IC5 | t | ΔIC DISC | ΔIC VAL | ΔIC HOLD | corr(v1) | OOS Δret（pp） | 分類 |
+| Factor | Family | PIT | IC5 | t | ΔIC DISC | ΔIC VAL | ΔIC HOLD | corr(v1) | OOS Δret (pp) | Classification |
 |---|---|---|---|---|---|---|---|---|---|---|
 | rev_yoy | revenue | PIT_SAFE | +0.053 | 2.76 | +0.001 | +0.001 | +0.000 | +0.94 | - | V1_COMPONENT |
 | rev_mom | revenue | PIT_SAFE | +0.009 | 1.11 | +0.006 | +0.003 | -0.001 | +0.57 | - | V1_COMPONENT |
@@ -58,39 +58,39 @@ IC5 +0.048（t 2.63；DISC +0.025 / VAL +0.097 / HOLD +0.037）。W1–W5 重現
 | eps_ttm_growth | quality | PIT_SAFE | +0.035 | 2.19 | +0.004 | -0.000 | +0.002 | +0.37 | +0.22 | SCREEN_PASS_GATE_FAIL |
 | mops_count_5 | event | PIT_CONDITIONAL | +0.014 | 0.32 | +0.001 | +0.000 | +0.000 | - | -0.04 | REJECTED_PIT |
 
-未取得（NOT_AVAILABLE，見 FACTOR_DATA_AUDIT.md）：毛利率、營益率、季 ROE/ROA、現金流、負債比、融資融券、借券、處置/注意股、除權息事件全歷史等——無合法、PIT 可驗證的免登入歷史來源。
+Not obtained (NOT_AVAILABLE; see FACTOR_DATA_AUDIT.md): gross and operating margins, quarterly ROE/ROA, cash flow, debt ratio, margin trading, securities lending, disposition/watch-list stocks, complete ex-rights/ex-dividend histories, etc. No lawful, PIT-verifiable historical source accessible without login was found.
 
-## Gate 候選明細（OOS 12 窗，官方成本）
+## Gate candidate details (12 OOS windows, official costs)
 
-| 策略 | OOS Δ | 95% CI | DISC/VAL/HOLD Δ | MDD 平均 (v1) | 最差窗 (v1) | post-day1 週轉 (v1) | 費稅 (v1) | Active Share 最小 | Sortino 中位 (v1) | CVaR95 1d (v1) | 隨機百分位 (v1) | 違規 | 敏感度 ×0.8–×1.2 | 成本壓力 ×1.5 / +20bp | 超 placebo |
+| Strategy | OOS Δ | 95% CI | DISC/VAL/HOLD Δ | Mean MDD (v1) | Worst window (v1) | post-day1 Turnover (v1) | Fees and taxes (v1) | Minimum Active Share | Median Sortino (v1) | CVaR95 1d (v1) | Random percentile (v1) | Violations | Sensitivity ×0.8–×1.2 | Cost stress ×1.5 / +20bp | Excess over placebo |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | F_foreign_5 | +0.98 | [+0.05, +1.78] | +0.02/+1.45/+0.52 | 7.39% (7.90%) | -20.78% (-21.64%) | 0.058 (0.054) | 1,511,036 (1,501,761) | 0.318 | 4.53 (3.78) | -3.48% (-3.64%) | 76.0 (66.7) | 0 | +0.72…+0.92 | +0.98 / +0.98 | +0.28 pp, p=0.586 |
 | F_rev_3m_yoy | +0.87 | [+0.36, +1.45] | +0.06/+1.03/+0.72 | 7.75% (7.90%) | -21.24% (-21.64%) | 0.038 (0.054) | 1,444,956 (1,501,761) | 0.320 | 3.87 (3.78) | -3.62% (-3.64%) | 76.4 (66.7) | 0 | +0.76…+0.88 | +0.88 / +0.88 | +0.17 pp, p=0.693 |
 | A_REV3M+FOREIGN5 | +0.96 | [+0.17, +1.73] | -0.30/+1.17/+0.75 | 7.77% (7.90%) | -20.93% (-21.64%) | 0.048 (0.054) | 1,479,039 (1,501,761) | 0.318 | 4.15 (3.78) | -3.62% (-3.64%) | 75.9 (66.7) | 0 | +0.70…+0.99 | +0.96 / +0.96 | +0.39 pp, p=0.5 |
 
-## 特別檢查
+## Special checks
 
-- **rev_3m_yoy**：最強單因子 IC5（+0.056），但與 v1 分數相關 0.79（REDUNDANT）。字面 gate 通過；扣除 placebo 後 +0.17 pp，p=0.69。
-- **foreign_5**：與 v1 低相關（0.06，互補），IC5 t 3.87，ΔIC 三期皆正。字面 gate 通過；扣除 placebo 後 +0.28 pp，p=0.59。最值得在比賽期間以影子（paper）方式持續觀察。
-- **foreign_accel**：ΔIC 三期皆正，但組合 OOS +0.37 pp、HOLDOUT −0.36 pp → G1/G2 失敗。
-- **dist_52w_high**：ΔIC 三期皆正，但組合 OOS −0.07 pp → G1 失敗、敏感度 FRAGILE。
-- **估值**：earnings_yield（OOS −0.48 pp）、roe_proxy（−0.37 pp）、eps_ttm_growth（+0.22 pp，G1/G5 失敗）皆不通過；book_to_price、div_yield 未過 DISCOVERY 篩選。value 因子在此期間 IC 為負。另需新增 fetcher（G13 CONDITIONAL）。
-- **illiquidity**：OOS +1.43 pp 且超過 placebo p95，但 G2（成本壓力資料未齊）與 G5（ΔIC HOLDOUT 為負）失敗，與 size 相關 −0.80，屬小型股暴露，不採用。
-- **regime timing**：夜盤台指 / 美股隔夜報酬與次 5 日等權報酬正相關（0.16–0.27）——屬曝險 / 現金決策，不屬選股因子，本輪不納入。
+- **rev_3m_yoy**: Strongest single-factor IC5 (+0.056), but correlation with v1 scores is 0.79 (REDUNDANT). Literal gate pass; +0.17 pp after subtracting placebo, p=0.69.
+- **foreign_5**: Low correlation with v1 (0.06, complementary), IC5 t 3.87, positive ΔIC in all three periods. Literal gate pass; +0.28 pp after subtracting placebo, p=0.59. The strongest candidate for continued shadow (paper) observation during the competition.
+- **foreign_accel**: Positive ΔIC in all three periods, but portfolio OOS +0.37 pp and HOLDOUT −0.36 pp → G1/G2 fail.
+- **dist_52w_high**: Positive ΔIC in all three periods, but portfolio OOS −0.07 pp → G1 fail, sensitivity FRAGILE.
+- **Valuation**: earnings_yield (OOS −0.48 pp), roe_proxy (−0.37 pp), and eps_ttm_growth (+0.22 pp, G1/G5 fail) all failed; book_to_price and div_yield failed DISCOVERY screening. Value-factor IC was negative in this period. A new fetcher is also needed (G13 CONDITIONAL).
+- **illiquidity**: OOS +1.43 pp, exceeding placebo p95, but failed G2 (incomplete cost-stress data) and G5 (negative HOLDOUT ΔIC); correlation with size −0.80 indicates small-cap exposure. Not adopted.
+- **regime timing**: Taiwan index futures night session / overnight US equity returns were positively correlated with subsequent five-day equal-weight returns (0.16–0.27). This concerns exposure/cash decisions, not stock-selection factors; excluded from this round.
 
 ## Multiple testing
 
-- 38 個 IC 測試因子（36 候選 + 2 個 v1 成分）× 3 期 × 3 horizon。
-- 1,948 次組合回測：83 個非基準、非 placebo 策略設定；15 個 placebo 設定；官方成本 1,756 次，cost ×1.25 / ×1.5 / +10bp / +20bp 各 48 次。
-- 在 83 個設定中挑出最佳者，選擇偏誤可輕易產生 +1 pp / 窗量級的「改善」；placebo 對照已直接量化此效應。
-- 只有 12 個 OOS 窗（且高度受同一行情驅動）→ **INSUFFICIENT_STATISTICAL_POWER**。
+- 38 factors tested for IC (36 candidates + 2 v1 components) × 3 periods × 3 horizons.
+- 1,948 portfolio backtests: 83 non-baseline, non-placebo strategy configurations; 15 placebo configurations; 1,756 at official costs, and 48 each at cost ×1.25 / ×1.5 / +10bp / +20bp.
+- Selecting the best of 83 configurations can readily create an apparent improvement of roughly +1 pp per window through selection bias; placebo controls directly quantified this effect.
+- Only 12 OOS windows (strongly driven by the same market conditions)→ **INSUFFICIENT_STATISTICAL_POWER**.
 
-## 建議
+## Recommendations
 
-1. 維持 Quant v1（Revenue YoY 0.70 / MoM 0.30）凍結，不建立 Candidate v2。
-2. 比賽期間可在 daily paper 報告中以「影子」記錄 foreign_5 / rev_3m_yoy 的排序差異（僅研究，不影響下單），累積更多 OOS 窗後再評估。
-3. 若未來重新評估，以 placebo p95 作為必要條件（建議寫入下一版 gate，需另行核准）。
+1. Keep Quant v1 (Revenue YoY 0.70 / MoM 0.30) frozen; do not create Candidate v2.
+2. During the competition, record foreign_5 / rev_3m_yoy ranking differences in daily paper reports as shadow metrics (research only, no effect on orders); reassess after accumulating more OOS windows.
+3. For any future reassessment, require placebo p95 as a necessary criterion (proposed for the next gate revision, subject to separate approval).
 
-## 報告索引
+## Report index
 
-`research/factor_research/`：ACCEPTANCE_GATE.md、FACTOR_LITERATURE_REVIEW.md、FACTOR_DATA_AUDIT.md、FACTOR_IC_REPORT.md、FACTOR_ABLATION_REPORT.md、FACTOR_SENSITIVITY_REPORT.md、FACTOR_OOS_REPORT.md；原始結果 `research/factor_research/results/`。
+`research/factor_research/`: ACCEPTANCE_GATE.md, FACTOR_LITERATURE_REVIEW.md, FACTOR_DATA_AUDIT.md, FACTOR_IC_REPORT.md, FACTOR_ABLATION_REPORT.md, FACTOR_SENSITIVITY_REPORT.md, FACTOR_OOS_REPORT.md; Raw results `research/factor_research/results/`.
