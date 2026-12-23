@@ -1,6 +1,6 @@
 # MVP-0 Quant / Deterministic Agent Core
 
-AI CUP 2026 玉山「Agent 基金經理人」參賽 Agent 的確定性核心。本版**不呼叫任何 LLM**；LLM 角色只有 interface 與 template 實作（Phase 5 再接）。
+Deterministic core of the AI CUP 2026 E.SUN Fund Manager Agent competition entry. This version **does not call any LLM**; the LLM component consists only of an interface and a template implementation (integration is planned for Phase 5).
 
 ## Architecture
 
@@ -11,7 +11,7 @@ data/history (PIT tables, available_at)          data/raw/YYYYMMDD (raw + manife
 PITView(as_of = T 07:00 +08:00)  ── blocks rows with available_at > as_of or date > T
         │
         ▼
-features/feature_engine  (150 檔 × 12 features + market breadth; missing → NaN)
+features/feature_engine  (150 stocks × 12 features + market breadth; missing → NaN)
         ▼
 portfolio/ranking        (percentile ranks × config weights → score/rank)
         ▼
@@ -58,7 +58,7 @@ C:\Users\devon.tseng\AppData\Local\Programs\Python\Python313\python.exe -m venv 
 :: tests
 .venv\Scripts\python.exe -m pytest
 
-:: historical data (resumable; ~2.5 s/request; TWSE+TPEx prices + 三大法人 + FinMind revenue)
+:: historical data (resumable; ~2.5 s/request; TWSE+TPEx prices + three major institutional investor groups + FinMind revenue)
 .venv\Scripts\python.exe agent\tools\backfill.py --start 2025-09-01 --end 2026-10-02 --revenue
 
 :: synthetic active-ETF top-10 holdings (FLAGGED synthetic) into the real store
