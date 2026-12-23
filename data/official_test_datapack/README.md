@@ -1,6 +1,6 @@
-# Official test-period DataPacks（封測）
+# Official test-period DataPacks (closed testing)
 
-人工從競賽後台下載的**測試** DataPack：`<YYYYMMDD>/<原檔名>__<sha前12碼>.json` 與 `__inventory.json`（欄位清單 + 唯讀驗證）。用 `python -m agent.submission.official_test datapack --file ... --date T` 寫入。
+**Test** DataPacks manually downloaded from the competition portal: `<YYYYMMDD>/<original-filename>__<first-12-sha-characters>.json` and `__inventory.json` (field inventory and read-only validation). Import using `python -m agent.submission.official_test datapack --file ... --date T`.
 
-- 不會匯入比賽用的 `data\official_datapack\`、`data\settlement\`。主辦方會在比賽前清除測試資料。
-- 內容已 gitignore（只追蹤本 README）。
+- Never imported into competition directories `data\official_datapack\` or `data\settlement\`. The organizer will clear test data before the competition.
+- Contents are gitignored (only this README is tracked).
