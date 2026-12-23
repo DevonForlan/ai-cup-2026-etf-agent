@@ -16,7 +16,7 @@ shared_state/cc_sessions/<session-id>/latest.json     same fields as the top-lev
 BLOCKED | ERROR), latest_user_prompt, latest_claude_response (+ _at), latest_tool_summary, pending_next_action, next_scheduled_check,
 related_issues, related_prs, production_head, events, synced_at. "Turn N" = N-th completed response (Stop hook), the count the terminal shows.
 
-## How to answer "CC 最新回應" (lookup order)
+## How to answer "Latest CC response" (lookup order)
 1. `shared_state/cc_sessions/latest.json` (compare `synced_at` with the clock: a stale value means CC is idle or the sync is pending)
 2. `shared_state/cc_sessions/<session-id>/latest.json`
 3. `<session-id>/transcript.md` / `events.jsonl` (tail)
