@@ -1,20 +1,20 @@
-# 主辦方 Email 回覆摘要（使用者轉述）
+# Organizer Email Reply Summary (User's Account)
 
-> 來源：使用者於 2026-10-04 研究任務說明中轉述「主辦單位已透過 Email 正式回覆」。原始信件**未存入專案目錄**。
-> 建議：將原始信件另存為 PDF/EML 至 `research/sources/`，作為資格審查時的合規依據（見 01 NC-14）。
+> Source: The user stated in the research task description dated 2026-10-04 that the organizer had formally replied by email. The original email **was not saved in the project directory**.
+> Recommendation: Save the original email as PDF/EML in `research/sources/` as compliance evidence for eligibility review (see 01 NC-14).
 
-| 代號 | 內容 |
+| ID | Content |
 |---|---|
-| A | 允許透過 API 呼叫外部大型語言模型 |
-| B | 可以使用 Agent Framework |
-| C | 可以使用其他合法開發工具 |
-| D | 目前未限制特定模型或 API |
-| E | 無須事先申報 |
-| F | 投資決策內容應由 Agent 自主產生 |
-| G | 參賽者不得透過提示指令干預投資決策 |
-| H | Agent 執行後不得人工修改股票、買賣方向、配置權重、交易數量、其他實質投資決策 |
-| I | 純錯字等不影響投資決策的修正原則上可接受 |
-| J | 初賽每日不用同步提交 source code、prompt、log、full conversation，但官方建議保留以利資格審查 |
-| K | Prompt-based / No-code Agent 可以；若無傳統 source code，可提供 Prompt、Instructions、Workflow、Tool descriptions、Execution logs |
+| A | External large language models may be called via APIs. |
+| B | Agent frameworks may be used. |
+| C | Other lawful development tools may be used. |
+| D | There are currently no restrictions on specific models or APIs. |
+| E | Advance declaration is not required. |
+| F | Investment decisions should be generated autonomously by the agent. |
+| G | Contestants must not intervene in investment decisions through prompts. |
+| H | After agent execution, contestants must not manually modify stocks, buy/sell directions, allocation weights, trade quantities, or other substantive investment decisions. |
+| I | Corrections of typos and similar changes that do not affect investment decisions are generally acceptable. |
+| J | During the preliminary round, source code, prompts, logs, and full conversations do not need to be submitted daily; the organizer recommends retaining them for eligibility review. |
+| K | Prompt-based/no-code agents are allowed. If traditional source code is unavailable, prompts, instructions, workflows, tool descriptions, and execution logs may be provided. |
 
-設計含意：Reproducibility、Auditability、Prompt versioning、Git versioning、Execution logging、Data snapshot、Input/Output trace 為一級需求。
+Design implications: Reproducibility, auditability, prompt versioning, Git versioning, execution logging, data snapshots, and input/output tracing are first-class requirements.
