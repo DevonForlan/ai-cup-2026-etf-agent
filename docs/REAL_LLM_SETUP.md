@@ -1,50 +1,54 @@
-# 真實 LLM 啟用步驟（使用者需自行完成）
+# Real LLM Setup (User Must Complete)
 
-> 目前狀態：**REAL_LLM_STATUS = BLOCKED_NO_API_KEY**（2026-10-05 檢查：GEMINI_API_KEY / GOOGLE_API_KEY /
-> OPENAI_API_KEY / ANTHROPIC_API_KEY 在 process / User / Machine 環境與 `.env` 皆不存在；只檢查有無，未讀取值）。
-> 依指示，Agent **不會**開帳號、購買額度、建立付費資源、登入帳號或建立金鑰。以下步驟需由隊伍成員本人操作。
-> 公司政策：API key 屬內部憑證，不得貼進對話、程式碼、log 或 commit。
+> Status: **REAL_LLM_STATUS = BLOCKED_NO_API_KEY** (2026-10-05 check: GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY absent from process / User / Machine environments and `.env`; checked presence only, not values).
+> As instructed, the agent **will not** create accounts, purchase credits, create paid resources, sign into accounts, or create keys. Team members must perform the following steps themselves.
+> Company policy: API keys are internal credentials and must not be pasted into conversations, source code, logs, or commits.
 
-## 1. 取得 Google Token Credit（依「玉山挑戰賽_Google Token Credit領取方式_v1.pdf」）
-1. 完成文件指定的 Google Cloud Skills Boost 課程。
-2. 在 **9/20–10/19** 期間，將課程完成截圖寄到 `intelligent-finance@esunbank.com`，主旨：`課程完成證明截圖-Team_XXXXX`。
-3. 於比賽頁面取得序號（serial）。
-4. 在 Google Cloud Console 建立 Billing Account 後，到 `console.cloud.google.com/billing/redeem` 兌換。
-   **須在 11/30 前啟用，12/31 到期**；額度只能用於 Google Cloud 上的 LLM。
-5. 在該帳號下自行建立 Gemini API key（或 Vertex AI 設定）。是否產生費用、額度上限，請以 Google Cloud 帳單頁面為準。
+## 1. Obtain Google Token Credit (Per Official Document `玉山挑戰賽_Google Token Credit領取方式_v1.pdf`)
+1. Complete the Google Cloud Skills Boost courses specified in the document.
+2. During **9/20–10/19**, send a course completion screenshot to `intelligent-finance@esunbank.com`, using the required subject line `課程完成證明截圖-Team_XXXXX` (original wording retained).
+3. Obtain the serial from the competition page.
+4. After creating a Billing Account in Google Cloud Console, redeem at `console.cloud.google.com/billing/redeem`.
+   **Activate by 11/30; expires 12/31**. Credit applies only to LLMs on Google Cloud.
+5. Create a Gemini API key (or configure Vertex AI) in that account yourself. Refer to Google Cloud billing for charges and limits.
 
-## 2. 放置金鑰（只能 `.env` 或環境變數）
-在專案根目錄建立 `.env`（已在 `.gitignore`），內容一行：
+## 2. Store the Key (Only in `.env` or Environment Variables)
+
+Create `.env` in the project root (already in `.gitignore`) with one line:
+
 ```
-GEMINI_API_KEY=<你的 key>
+GEMINI_API_KEY=<your key>
 ```
-（`GOOGLE_API_KEY` 也可。）程式只從 `.env` / 環境變數讀取，log 會自動遮罩 key 值。
 
-## 3. 設定模型與價格（不要讓程式猜）
-編輯 `config/llm_narrative_v1.yaml`：
+(`GOOGLE_API_KEY` is also supported.) The program reads only `.env` / environment variables; logs automatically redact key values.
+
+## 3. Configure the Model and Price (Do Not Let the Program Guess)
+
+Edit `config/llm_narrative_v1.yaml`:
 ```yaml
 provider: google
-model: <確切的模型 ID，例如 Google 文件上列出的穩定版本名稱>
-price_usd_per_1m_tokens:   # 依 Google 官方價目表填寫；未填則成本報告顯示 PRICE_NOT_CONFIGURED
-  input: <數字>
-  output: <數字>
+model: <exact model ID, such as the stable version named in Google documentation>
+price_usd_per_1m_tokens:   # Use Google's official pricing; if unset, cost report shows PRICE_NOT_CONFIGURED
+  input: <number>
+  output: <number>
 ```
 
-## 4. 執行 10–20 日敘事重播審查（narrative only，不影響下單）
+## 4. Run 10–20 Days of Narrative Replay Review (Narrative Only; No Effect on Orders)
+
 ```
 .venv\Scripts\python.exe agent\ops\llm_review.py --llm-config config\llm_narrative_v1.yaml --days 15
 ```
-輸出：
-- `reports/round05_llm_narrative_review.csv`：每日 provider、model、prompt_version、calls、tokens、latency、schema / grounding / numeric / source / reviewer、fallback、template vs LLM 下單是否相同，以及 A–I 決定性檢查。
-- `reports/round05_llm_cost.csv`：每日實際 token（用 provider 回傳的 usage）× 設定檔價格，以及 24 日估計。
-- `reports/human_review/YYYY-MM-DD_review.md`：Template vs LLM 並排、事實、來源、檢查結果、人工勾選欄。
 
-任何一天 portfolio / orders / cash 與 Template 不同 → 指令以非 0 結束（INVARIANCE FAILURE），**不得啟用**。
+Outputs:
+- `reports/round05_llm_narrative_review.csv`: daily provider, model, prompt_version, calls, tokens, latency, schema / grounding / numeric / source / reviewer, fallback, Template vs LLM order equivalence, and deterministic checks A–I.
+- `reports/round05_llm_cost.csv`: daily actual token counts (provider usage) × configured price, and 24-day estimate.
+- `reports/human_review/YYYY-MM-DD_review.md`: side-by-side Template vs LLM, facts, sources, check results, and human checkboxes.
 
-## 5. 啟用標準（全部成立才可在比賽使用 LLM 敘事）
-schema failure 0%｜D-Plan validation 100%｜portfolio / order invariance 100%｜numeric grounding 100%｜
-hallucinated ticker 0｜hallucinated source 0｜fallback rate、p95 latency、每日 token / 成本可接受｜
-**人工審閱認定文字品質明顯優於 Template**。否則比賽維持 Template 敘事。
+Any day with portfolio / orders / cash differing from Template → nonzero exit (INVARIANCE FAILURE); **do not enable**.
 
-啟用方式（通過後）：`scripts\competition_dry_run.ps1 -Mode competition -TeamId TEAM_XXX -LlmConfig config\llm_narrative_v1.yaml`。
-截止前 15 分鐘內系統自動停用 LLM；任何 LLM 失敗自動回到 Template（D-Plan 仍需 PASS）。
+## 5. Enablement Criteria (All Must Hold Before Competition LLM Narratives May Be Used)
+
+Schema failure 0% | D-Plan validation 100% | portfolio / order invariance 100% | numeric grounding 100% | hallucinated ticker 0 | hallucinated source 0 | acceptable fallback rate, p95 latency, daily tokens and cost | **human review confirms narrative quality is clearly superior to Template**. Otherwise, retain Template narratives for competition.
+
+Enable after passing: `scripts\competition_dry_run.ps1 -Mode competition -TeamId TEAM_XXX -LlmConfig config\llm_narrative_v1.yaml`.
+Within 15 minutes of the deadline, the system automatically disables the LLM; any LLM failure falls back to Template (D-Plan must still PASS).
