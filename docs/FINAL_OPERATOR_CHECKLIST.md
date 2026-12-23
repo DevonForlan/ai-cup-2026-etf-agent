@@ -1,33 +1,33 @@
-# Final Operator Checklist（比賽日最後確認清單）
+# Final Operator Checklist (Competition Day)
 
-> 印出來放在桌上。每一行打勾才上傳。AI 產生內容，需人工審閱。
+> Print and keep on your desk. Check every item before upload. AI-generated content, subject to human review.
 
-## 前一晚（T-1，送件窗口 19:30 起 — 以「T 的前一個日曆日」19:30 開始；週一的 D-Plan 要在週日晚上或週一早上做）
-- [ ] T-1 的官方結算已依 `docs/OFFICIAL_SETTLEMENT_ENTRY_SOP.md` 雙重輸入、對帳 MATCH、`--confirm` 完成
-- [ ] `config/ops.yaml market_holidays` 已含官方公布、會影響 T-1 的休市日（只填官方日期）
-- [ ] 執行 `scripts\competition_dry_run.ps1 -Mode competition -TeamId TEAM_XXX -Date <T>`
-- [ ] Console **最後 15 行**：`RUN STATUS : READY_TO_SUBMIT`、`MODE : COMPETITION`、**日期 = T**、**TEAM ID 正確**
-- [ ] `FINAL ACTION` 是 `MARKED`（第一次）或 `KEPT_IDENTICAL`；若 `KEPT_DIFFERENT` → 看原因，必要時 `agent\ops\final.py replace-final`（需姓名 + 理由）
-- [ ] `reports\ops_daily\<T>_OPERATOR_SUMMARY.md` 無 BLOCK；資料健康 PASS 或已理解的 WARN
-- [ ] `agent\ops\healthcheck.py --date <T> --mode competition` → 不是 BLOCKED
+## Previous Evening (T-1; Submission Window Starts at 19:30 on the Calendar Day Before T; Monday's D-Plan Is Prepared Sunday Evening or Monday Morning)
+- [ ] Official T-1 settlement double-entered, reconciled MATCH, and `--confirm` completed according to `docs/OFFICIAL_SETTLEMENT_ENTRY_SOP.md`
+- [ ] `config/ops.yaml market_holidays` includes official holidays affecting T-1 (official dates only)
+- [ ] Run `scripts\competition_dry_run.ps1 -Mode competition -TeamId TEAM_XXX -Date <T>`
+- [ ] Console **last 15 lines**: `RUN STATUS : READY_TO_SUBMIT`, `MODE : COMPETITION`, **date = T**, **correct TEAM ID**
+- [ ] `FINAL ACTION` is `MARKED` (first time) or `KEPT_IDENTICAL`; if `KEPT_DIFFERENT`, inspect reason and, if needed, use `agent\ops\final.py replace-final` (requires name + reason)
+- [ ] `reports\ops_daily\<T>_OPERATOR_SUMMARY.md` contains no BLOCK; data health PASS or understood WARN
+- [ ] `agent\ops\healthcheck.py --date <T> --mode competition` → not BLOCKED
 
-## 上傳（人工，主辦方平台）
-- [ ] 打開 `submissions\<T>\FINAL_CANDIDATE.txt`：`UPLOAD THIS FILE` 路徑、檔名 `D-Plan_<TEAM>_<T>.json`
-- [ ] **只上傳 `submissions\<T>\FINAL\` 裡那一個檔**；不要從 candidates\ 或 dplan_work\ 拿
-- [ ] （建議）`certutil -hashfile <檔案> SHA256` = FINAL_CANDIDATE.txt 的 SHA256
-- [ ] 截止時間 08:55 前；同日不要重複上傳（NC-10 未確認「最後一次為準」）
-- [ ] 平台回執 / 截圖存 `submissions\<T>\receipt_<HHMM>.png`
-- [ ] 記錄回執：`.venv\Scripts\python.exe -m agent.submission.receipt --date <T> --team-id TEAM_XXX --sha256 <sha> --method manual_web --receipt-id <平台編號> --official-status accepted --screenshot submissions\<T>\receipt_<HHMM>.png --confirmed-by "姓名"`
-- [ ] 狀態為 `SUBMISSION_CONFIRMED`（只有 `READY_TO_SUBMIT` = **還沒交**）
+## Upload (Manual, Organizer Platform)
+- [ ] Open `submissions\<T>\FINAL_CANDIDATE.txt`: confirm `UPLOAD THIS FILE` path and filename `D-Plan_<TEAM>_<T>.json`
+- [ ] **Upload only the file in `submissions\<T>\FINAL\`**; do not use candidates\ or dplan_work\
+- [ ] (Recommended) `certutil -hashfile <file> SHA256` matches SHA256 in FINAL_CANDIDATE.txt
+- [ ] Submit before 08:55; no duplicate uploads on the same day (NC-10, whether the last submission counts, was unconfirmed)
+- [ ] Save portal receipt/screenshot to `submissions\<T>\receipt_<HHMM>.png`
+- [ ] Record receipt: `.venv\Scripts\python.exe -m agent.submission.receipt --date <T> --team-id TEAM_XXX --sha256 <sha> --method manual_web --receipt-id <portal-number> --official-status accepted --screenshot submissions\<T>\receipt_<HHMM>.png --confirmed-by "name"`
+- [ ] State is `SUBMISSION_CONFIRMED` (`READY_TO_SUBMIT` alone means **not submitted**)
 
-## T 收盤後
-- [ ] `scripts\archive_daily.ps1 -Date <T>`（內部結算 + 稽核索引）
-- [ ] `reports\ops_daily\<T>_EOD.md` 無 Unresolved（或已處理）
-- [ ] 主辦方結算公布後：SOP 輸入 T 的官方結算
-- [ ] `scripts\backup_competition_state.ps1`，複製到第二位置
+## After T Market Close
+- [ ] `scripts\archive_daily.ps1 -Date <T>` (internal settlement + audit index)
+- [ ] No Unresolved items in `reports\ops_daily\<T>_EOD.md` (or already handled)
+- [ ] After organizer settlement publication, enter official T settlement according to SOP
+- [ ] `scripts\backup_competition_state.ps1`, copy to second location
 
-## 絕對不要
-- 不要上傳任何 DRY-RUN / HISTORICAL 檔（banner 會寫 `DO NOT UPLOAD`）
-- 不要手改 D-Plan、FINAL、archive、settlement JSON
-- 不要在比賽期間改 `config\strategy_quant_v1.yaml` 或程式（NC-9 未確認）
-- 不要把 API key 放在 `.env` 以外的地方，不要貼進對話或 log
+## Never Do
+- Do not upload any DRY-RUN / HISTORICAL file (banner says `DO NOT UPLOAD`)
+- Do not manually edit D-Plan, FINAL, archive, or settlement JSON
+- Do not change `config\strategy_quant_v1.yaml` or code during competition (NC-9 unconfirmed)
+- Do not put API keys outside `.env` or paste them into conversations or logs
